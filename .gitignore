@@ -1,0 +1,19 @@
+# Archivos de memoria y volcados (EL CULPABLE DE TU ERROR)
+*.hprof
+
+# Android Studio y Gradle
+.gradle/
+build/
+captures/
+.externalNativeBuild/
+.cxx/
+local.properties
+
+# Archivos de configuración de IntelliJ/Android Studio
+.idea/
+*.iml
+*.iws
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
