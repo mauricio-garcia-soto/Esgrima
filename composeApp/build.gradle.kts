@@ -17,7 +17,11 @@ kotlin {
         }
     }
 
+    jvm("desktop")
+
     sourceSets {
+        val desktopMain by getting
+
         androidMain.dependencies {
             implementation(libs.androidx.activity.compose)
         }
@@ -30,6 +34,9 @@ kotlin {
             implementation(compose.components.uiToolingPreview)
             implementation(libs.compose.material.icons)
             implementation(libs.kotlinx.serialization.json)
+        }
+        desktopMain.dependencies {
+            implementation(compose.desktop.currentOs)
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)
@@ -61,5 +68,20 @@ android {
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
+    }
+}
+
+compose.desktop {
+    application {
+        mainClass = "com.esgrima.app.MainKt"
+        nativeDistributions {
+            targetFormats(
+                org.jetbrains.compose.desktop.application.dsl.TargetFormat.Dmg,
+                org.jetbrains.compose.desktop.application.dsl.TargetFormat.Msi,
+                org.jetbrains.compose.desktop.application.dsl.TargetFormat.Deb
+            )
+            packageName = "EsgrimaApp"
+            packageVersion = "1.0.0"
+        }
     }
 }
